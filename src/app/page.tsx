@@ -104,8 +104,8 @@ export default function HomePage() {
           </div>
 
           <motion.img
-            src="/assets/logo-neon.png"
-            alt="Freelify Neon Logo"
+            src="/assets/logo-gradient.png"
+            alt="Freelify Green Gradient Logo"
             initial={{ scale: 0.94, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.1 }}
