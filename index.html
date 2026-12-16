@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelify — Ad-Free Spotify Desktop Patcher for Windows</title>
+  <meta name="description" content="Freelify is a fast, clean PowerShell patcher for Spotify Desktop on Windows. Block audio, video, and banner ads, hide podcasts, and browse the Spotify Versions Archive." />
+  <link rel="icon" type="image/png" href="assets/logo-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo-icon.png" alt="Freelify" class="brand-icon" />
+        <span class="brand-name">Freelify</span>
+        <span class="badge-pill">v1.0.0</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#builder">Command Builder</a>
+        <a href="versions.html">Versions Archive</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/Athulpk2005/Freelify" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            Windows 7–11 • x86, x64 &amp; ARM64 • Open Source
+          </div>
+          <h1>Spotify Desktop, <span class="gradient-text">completely ad-free.</span></h1>
+          <p class="hero-sub">
+            Freelify patches the official Spotify Windows client across both its web bundle and native binaries—blocking audio, video, and banner ads while keeping full control over updates, themes, and home feeds.
+          </p>
+
+          <div class="install-box">
+            <div class="install-header">
+              <span>PowerShell (Run as User)</span>
+              <button class="copy-btn" data-copy-target="hero-cmd">Copy</button>
+            </div>
+            <pre id="hero-cmd"><code>iex "&amp; { $(iwr -useb 'https://raw.githubusercontent.com/Athulpk2005/Freelify/refs/heads/main/run.ps1') } -new_theme"</code></pre>
+          </div>
+
+          <div class="quick-actions">
+            <a href="https://raw.githubusercontent.com/Athulpk2005/Freelify/main/Install_New_theme.bat" class="btn btn-primary" download>Download New Theme (.bat)</a>
+            <a href="versions.html" class="btn btn-secondary">Browse Spotify Versions →</a>
+          </div>
+
+          <div class="preset-links">
+            <span>Presets:</span>
+            <a href="https://raw.githubusercontent.com/Athulpk2005/Freelify/main/Install_Old_theme.bat" download>Old Theme (1.2.13)</a>
+            <span>•</span>
+            <a href="https://raw.githubusercontent.com/Athulpk2005/Freelify/main/scripts/Install_Auto.bat" download>Full Auto</a>
+            <span>•</span>
+            <a href="https://raw.githubusercontent.com/Athulpk2005/Freelify/main/scripts/Install_Prem.bat" download>Premium</a>
+            <span>•</span>
+            <a href="https://raw.githubusercontent.com/Athulpk2005/Freelify/main/Uninstall.bat" download>Uninstall</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="logo-showcase">
+            <img src="assets/logo-neon.png" alt="Freelify Neon Logo" class="hero-logo" />
+          </div>
+          <div class="stats-row">
+            <div class="stat-card">
+              <strong>4 Layers</strong>
+              <span>Binary + JS + CSS + API</span>
+            </div>
+            <div class="stat-card">
+              <strong>34 Langs</strong>
+              <span>Localized Installer</span>
+            </div>
+            <div class="stat-card">
+              <strong>1-Click</strong>
+              <span>Clean .bak Restore</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Layer Architecture -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Four-Layer Ad Blocking</h2>
+          <p>Engineered to block ads reliably across modern V8 snapshot builds and native PE binaries.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="card">
+            <div class="card-tag">01 • Native PE Binary</div>
+            <h3>Spotify.dll &amp; Spotify.exe</h3>
+            <p>Patches ad-slot predicates (x64 &amp; ARM64), corrupts <code>gabo.receiver-service</code> ad endpoints, and cleanly bypasses internal DLL signature verification.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">02 • Web Bundle</div>
+            <h3>xpui.spa &amp; V8 Snapshot</h3>
+            <p>Extracts Webpack modules from <code>v8_context_snapshot.bin</code> when needed, disables <code>adsEnabled</code>, removes playlist sponsorships, and hides upsell CSS.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">03 • Remote Config</div>
+            <h3>Experiment Overrides</h3>
+            <p>Hooks <code>getRemoteConfigResolver</code> at startup to force <code>enableInAppMessaging</code> off and unlock curated experimental UI features.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">04 • Fetch Filter</div>
+            <h3>Clean Home Feed</h3>
+            <p>Optionally intercepts Pathfinder &amp; recommendation responses to strip podcasts, audiobooks, canvas cards, and promotional sections.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Command Builder -->
+    <section id="builder" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Interactive Command Builder</h2>
+          <p>Toggle the exact flags you want and copy a custom PowerShell one-liner.</p>
+        </div>
+
+        <div class="builder-panel">
+          <div class="builder-options">
+            <label class="toggle-item">
+              <input type="checkbox" class="flag-check" value="-new_theme" checked />
+              <div>
+                <strong>New Theme</strong>
+                <span>Modern sidebar &amp; cover layout (<code>-new_theme</code>)</span>
+              </div>
+            </label>
+
+            <label class="toggle-item">
+              <input type="checkbox" class="flag-check" value="-podcasts_off" />
+              <div>
+                <strong>Hide Podcasts</strong>
+                <span>Remove podcasts &amp; audiobooks from Home (<code>-podcasts_off</code>)</span>
+              </div>
+            </label>
+
+            <label class="toggle-item">
+              <input type="checkbox" class="flag-check" value="-adsections_off" />
+              <div>
+                <strong>Hide Ad-Like Sections</strong>
+                <span>Strip promotional Home shelves (<code>-adsections_off</code>)</span>
+              </div>
+            </label>
+
+            <label class="toggle-item">
+              <input type="checkbox" class="flag-check" value="-canvashome_off" />
+              <div>
+                <strong>Hide Home Canvas</strong>
+                <span>Remove baseline canvas cards (<code>-canvashome_off</code>)</span>
+              </div>
+            </label>
+
+            <label class="toggle-item">
+              <input type="checkbox" class="flag-check" value="-block_update_on" />
+              <div>
+                <strong>Block Auto-Updates</strong>
+                <span>Prevent Spotify from overwriting patches (<code>-block_update_on</code>)</span>
+              </div>
+            </label>
+
+            <label class="toggle-item">
+              <input type="checkbox" class="flag-check" value="-start_spoti" />
+              <div>
+                <strong>Auto-Launch Spotify</strong>
+                <span>Open Spotify when patching finishes (<code>-start_spoti</code>)</span>
+              </div>
+            </label>
+
+            <label class="toggle-item">
+              <input type="checkbox" class="flag-check" value="-premium" />
+              <div>
+                <strong>Premium Mode</strong>
+                <span>Skip ad-blocking; keep UI &amp; exp tweaks (<code>-premium</code>)</span>
+              </div>
+            </label>
+
+            <label class="toggle-item">
+              <input type="checkbox" class="flag-check" value="-m" />
+              <div>
+                <strong>Use jsDelivr Mirror</strong>
+                <span>Fetch scripts via CDN mirror (<code>-m</code>)</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="builder-controls">
+            <div class="select-group">
+              <label for="lyrics-select">Static Lyrics Theme (<code>-lyrics_stat</code>)</label>
+              <select id="lyrics-select">
+                <option value="">Default (Dynamic)</option>
+                <option value="spotify">spotify</option>
+                <option value="discord">discord</option>
+                <option value="github">github</option>
+                <option value="purple">purple</option>
+                <option value="blue">blue</option>
+                <option value="orange">orange</option>
+                <option value="red">red</option>
+              </select>
+            </div>
+            <div class="select-group">
+              <label for="version-input">Pin Spotify Version (<code>-v</code>, optional)</label>
+              <input id="version-input" type="text" placeholder="e.g. 1.2.13.661.ga588f749" />
+            </div>
+          </div>
+
+          <div class="install-box">
+            <div class="install-header">
+              <span>Generated PowerShell Command</span>
+              <button class="copy-btn" data-copy-target="builder-cmd">Copy</button>
+            </div>
+            <pre id="builder-cmd"><code></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>FAQ &amp; Uninstall</h2>
+        </div>
+        <div class="faq-grid">
+          <div class="card">
+            <h3>How do I uninstall Freelify?</h3>
+            <p>Run <code>Uninstall.bat</code> to restore the original <code>.bak</code> backups (<code>chrome_elf.dll</code>, <code>Spotify.dll</code>, <code>Spotify.exe</code>, <code>Apps\xpui.spa</code>) and clean temporary folders.</p>
+          </div>
+          <div class="card">
+            <h3>Does it work with Microsoft Store Spotify?</h3>
+            <p>No. Freelify requires the official desktop installer. If Store Spotify is detected, the installer offers to remove it and install the desktop build automatically.</p>
+          </div>
+          <div class="card">
+            <h3>Can I use Spicetify?</h3>
+            <p>Yes—install Freelify first, then apply Spicetify afterward.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Freelify • MIT License • Provided for evaluation use at your own risk.</p>
+      <div class="footer-links">
+        <a href="versions.html">Versions Archive</a>
+        <a href="https://github.com/Athulpk2005/Freelify" target="_blank" rel="noopener">Freelify Repo</a>
+        <a href="https://github.com/Athulpk2005/Freelify-Web" target="_blank" rel="noopener">Website Repo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+name: Add Spotify Version
+
+on:
+  workflow_dispatch:
+    inputs:
+      installer_url:
+        description: Official Spotify installer URL (spotify_installer-<fullversion>-<arch>.exe)
+        required: true
+        type: string
+
+jobs:
+  add-version:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Add version to data/versions.json
+        run: python scripts/add_version.py --url "${{ inputs.installer_url }}" --validate
+
+      - name: Commit updated manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/versions.json
+          git diff --staged --quiet || git commit -m "Add Spotify installer version"
+          git push
