@@ -245,7 +245,7 @@ export default function VersionsPage() {
                   const isCopied = copiedVersion === row.fullversion;
                   return (
                     <tr
-                      key={`${row.fullversion}-${row.platformKey}`}
+                      key={`${row.fullversion}-${row.platformLabel}`}
                       className="transition hover:bg-white/[0.03]"
                     >
                       <td className="px-5 py-3.5 font-semibold text-white">
