@@ -29,25 +29,25 @@ const BAT_DOWNLOADS = [
   {
     name: "New Theme",
     desc: "Recommended desktop install",
-    href: "/api/download/new-theme",
+    path: "Install_New_theme.bat",
     filename: "Install_New_theme.bat",
   },
   {
     name: "Auto Install",
     desc: "Unattended full setup",
-    href: "/api/download/auto",
+    path: "scripts/Install_Auto.bat",
     filename: "Install_Auto.bat",
   },
   {
     name: "Premium Mode",
     desc: "Theme & tweaks without ad-block",
-    href: "/api/download/premium",
+    path: "scripts/Install_Prem.bat",
     filename: "Install_Prem.bat",
   },
   {
     name: "Uninstall",
     desc: "Restore stock Spotify backups",
-    href: "/api/download/uninstall",
+    path: "Uninstall.bat",
     filename: "Uninstall.bat",
   },
 ];
@@ -87,11 +87,44 @@ const LAYERS = [
 
 export default function HomePage() {
   const [copiedHero, setCopiedHero] = useState(false);
+  const [downloadingBat, setDownloadingBat] = useState<string | null>(null);
 
   const copyHero = async () => {
     await navigator.clipboard.writeText(HERO_COMMAND);
     setCopiedHero(true);
     setTimeout(() => setCopiedHero(false), 1800);
+  };
+
+  const downloadBat = async (bat: (typeof BAT_DOWNLOADS)[number]) => {
+    setDownloadingBat(bat.name);
+    const sources = [
+      `https://cdn.jsdelivr.net/gh/Athulpk2005/Freelify@main/${bat.path}`,
+      `https://raw.githubusercontent.com/Athulpk2005/Freelify/main/${bat.path}`,
+    ];
+    try {
+      for (const url of sources) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) continue;
+          const text = await res.text();
+          const blob = new Blob([text], { type: "application/octet-stream" });
+          const blobUrl = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = blobUrl;
+          link.download = bat.filename;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          URL.revokeObjectURL(blobUrl);
+          return;
+        } catch {
+          // try next mirror
+        }
+      }
+      window.open(sources[0], "_blank", "noopener,noreferrer");
+    } finally {
+      setTimeout(() => setDownloadingBat(null), 900);
+    }
   };
 
   return (
@@ -197,22 +230,24 @@ export default function HomePage() {
           className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
         >
           {BAT_DOWNLOADS.map((bat) => (
-            <a
+            <button
               key={bat.name}
-              href={bat.href}
-              download={bat.filename}
-              className="glass-card glass-card-hover group flex items-center justify-between rounded-2xl p-4"
+              type="button"
+              onClick={() => downloadBat(bat)}
+              className="glass-card glass-card-hover group flex items-center justify-between rounded-2xl p-4 text-left"
             >
               <div>
                 <p className="text-sm font-semibold text-white group-hover:text-[#00ff66]">
                   {bat.name}
                 </p>
-                <p className="mt-0.5 text-xs text-zinc-400">{bat.desc}</p>
+                <p className="mt-0.5 text-xs text-zinc-400">
+                  {downloadingBat === bat.name ? "Downloading..." : bat.desc}
+                </p>
               </div>
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-300 transition group-hover:border-[#00ff66]/40 group-hover:text-[#00ff66]">
                 <Download className="h-4 w-4" />
               </span>
-            </a>
+            </button>
           ))}
         </motion.div>
       </section>
