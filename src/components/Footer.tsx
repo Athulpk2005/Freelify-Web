@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Github } from "lucide-react";
+import { Coffee, Github } from "lucide-react";
 
 export function Footer() {
   return (
@@ -26,6 +26,15 @@ export function Footer() {
           <Link href="/versions" className="transition hover:text-[#00ff66]">
             Versions Archive
           </Link>
+          <a
+            href="https://buymeacoffee.com/athulpk"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-amber-300 transition hover:text-amber-200"
+          >
+            <Coffee className="h-4 w-4" />
+            Buy me a coffee
+          </a>
           <a
             href="https://github.com/Athulpk2005/Freelify"
             target="_blank"

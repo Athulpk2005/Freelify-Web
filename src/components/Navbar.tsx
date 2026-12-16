@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Archive, Github, Terminal } from "lucide-react";
+import { Archive, Coffee, Github } from "lucide-react";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -70,6 +70,15 @@ export function Navbar() {
             <Archive className="h-3.5 w-3.5" />
             Versions
           </Link>
+          <a
+            href="https://buymeacoffee.com/athulpk"
+            target="_blank"
+            rel="noreferrer"
+            className="hidden items-center gap-1.5 rounded-xl border border-amber-400/30 bg-amber-400/10 px-3.5 py-2 text-xs font-semibold text-amber-300 transition hover:border-amber-400/60 hover:bg-amber-400/20 sm:inline-flex"
+          >
+            <Coffee className="h-3.5 w-3.5" />
+            Buy me a coffee
+          </a>
           <a
             href="https://github.com/Athulpk2005/Freelify"
             target="_blank"

@@ -7,6 +7,7 @@ import {
   Archive,
   ArrowRight,
   Check,
+  Coffee,
   Copy,
   Cpu,
   Download,
@@ -165,6 +166,15 @@ export default function HomePage() {
               className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-white/25 hover:text-white"
             >
               Custom Command Builder
+            </a>
+            <a
+              href="https://buymeacoffee.com/athulpk"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-amber-400/35 bg-amber-400/10 px-5 py-2.5 text-sm font-semibold text-amber-300 transition hover:border-amber-400/60 hover:bg-amber-400/20"
+            >
+              <Coffee className="h-4 w-4" />
+              Buy me a coffee
             </a>
           </div>
         </motion.div>
