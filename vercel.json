@@ -1,6 +1,0 @@
-{
-  "cleanUrls": true,
-  "rewrites": [
-    { "source": "/versions", "destination": "/versions.html" }
-  ]
-}

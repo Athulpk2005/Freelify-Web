@@ -20,13 +20,15 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Add version to data/versions.json
-        run: python scripts/add_version.py --url "${{ inputs.installer_url }}" --validate
+      - name: Add version to public/data/versions.json
+        run: |
+          python scripts/add_version.py --url "${{ inputs.installer_url }}"
+          python scripts/add_version.py --validate
 
       - name: Commit updated manifest
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/versions.json
-          git diff --staged --quiet || git commit -m "Add Spotify installer version"
+          git add public/data/versions.json
+          git diff --cached --quiet || git commit -m "Add Spotify version to versions.json"
           git push

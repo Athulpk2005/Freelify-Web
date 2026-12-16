@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #050807;
+    --bg-surface: #0b110e;
+    --accent-emerald: #1db954;
+    --accent-neon: #00ff66;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #050807;
+    color: #f3f7f4;
+  }
+
+  body {
+    background-color: #050807;
+    color: #f3f7f4;
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(29, 185, 84, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 185, 84, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.glass-card {
+  background: linear-gradient(145deg, rgba(16, 25, 20, 0.75), rgba(8, 13, 10, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.glass-card-hover {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(0, 255, 102, 0.35);
+  box-shadow: 0 0 32px -10px rgba(0, 255, 102, 0.25);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050807;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1b2821;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1db954;
+}
