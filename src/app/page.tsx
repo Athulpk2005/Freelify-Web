@@ -28,22 +28,26 @@ const BAT_DOWNLOADS = [
   {
     name: "New Theme",
     desc: "Recommended desktop install",
-    href: "https://raw.githubusercontent.com/Athulpk2005/Freelify/main/Install_New_theme.bat",
+    href: "/api/download/new-theme",
+    filename: "Install_New_theme.bat",
   },
   {
     name: "Auto Install",
     desc: "Unattended full setup",
-    href: "https://raw.githubusercontent.com/Athulpk2005/Freelify/main/scripts/Install_Auto.bat",
+    href: "/api/download/auto",
+    filename: "Install_Auto.bat",
   },
   {
     name: "Premium Mode",
     desc: "Theme & tweaks without ad-block",
-    href: "https://raw.githubusercontent.com/Athulpk2005/Freelify/main/scripts/Install_Prem.bat",
+    href: "/api/download/premium",
+    filename: "Install_Prem.bat",
   },
   {
     name: "Uninstall",
     desc: "Restore stock Spotify backups",
-    href: "https://raw.githubusercontent.com/Athulpk2005/Freelify/main/Uninstall.bat",
+    href: "/api/download/uninstall",
+    filename: "Uninstall.bat",
   },
 ];
 
@@ -195,6 +199,7 @@ export default function HomePage() {
             <a
               key={bat.name}
               href={bat.href}
+              download={bat.filename}
               className="glass-card glass-card-hover group flex items-center justify-between rounded-2xl p-4"
             >
               <div>
