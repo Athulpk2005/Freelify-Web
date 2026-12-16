@@ -30,11 +30,6 @@ const BAT_DOWNLOADS = [
     href: "https://raw.githubusercontent.com/Athulpk2005/Freelify/main/Install_New_theme.bat",
   },
   {
-    name: "Old Theme",
-    desc: "Classic 1.2.13 UI + update block",
-    href: "https://raw.githubusercontent.com/Athulpk2005/Freelify/main/Install_Old_theme.bat",
-  },
-  {
     name: "Auto Install",
     desc: "Unattended full setup",
     href: "https://raw.githubusercontent.com/Athulpk2005/Freelify/main/scripts/Install_Auto.bat",
@@ -179,7 +174,7 @@ export default function HomePage() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.25 }}
-          className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-12 grid gap-3 sm:grid-cols-3"
         >
           {BAT_DOWNLOADS.map((bat) => (
             <a
