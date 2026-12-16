@@ -7,6 +7,7 @@ import { Archive, Coffee, Github } from "lucide-react";
 
 const navLinks = [
   { href: "/", label: "Home" },
+  { href: "/#steps", label: "How to Install" },
   { href: "/#features", label: "Features" },
   { href: "/#builder", label: "Builder" },
   { href: "/versions", label: "Versions" },

@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { CommandBuilder } from "@/components/CommandBuilder";
 import { FaqSection } from "@/components/FaqSection";
+import { InstallSteps } from "@/components/InstallSteps";
 
 const HERO_COMMAND = `iex "& { $(iwr -useb 'https://raw.githubusercontent.com/Athulpk2005/Freelify/refs/heads/main/run.ps1') } -new_theme"`;
 
@@ -215,6 +216,9 @@ export default function HomePage() {
           ))}
         </motion.div>
       </section>
+
+      {/* Step-by-Step Installation */}
+      <InstallSteps />
 
       {/* 4-Layer Architecture */}
       <section id="features" className="mx-auto mt-24 max-w-6xl px-5">
