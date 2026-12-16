@@ -33,9 +33,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${plusJakarta.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="min-h-screen bg-[#050807] text-[#f3f7f4] antialiased selection:bg-[#00ff66]/30 selection:text-[#00ff66]">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-[#050807] text-[#f3f7f4] antialiased selection:bg-[#00ff66]/30 selection:text-[#00ff66]"
+      >
         <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
           <div className="bg-grid-pattern absolute inset-0 opacity-60" />
           <div className="absolute -top-40 left-1/2 h-[520px] w-[760px] -translate-x-1/2 rounded-full bg-[#00ff66]/10 blur-[140px]" />
